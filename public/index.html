@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telangana Wire — Intelligence Desk</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@600;800&display=swap');
+
+  :root{
+    --bg: #131110;
+    --bg-raised: #1c1917;
+    --bg-card: #201c19;
+    --hairline: #3a332c;
+    --ink: #ece5d8;
+    --ink-dim: #a89e8f;
+    --ink-faint: #6f6658;
+    --gold: #c9982f;
+    --gold-dim: #8a6c2c;
+    --alert: #c1442a;
+    --alert-dim: #7a2c1c;
+    --gov: #4f7a6b;
+    --pol: #9a6fb0;
+
+    --c-sakshi: #2f6fb0;
+    --c-eenadu: #c1442a;
+    --c-tv9: #d97b1f;
+    --c-nava: #b0342f;
+    --c-jyothy: #2a7a5e;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #201a14 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    padding:0 0 64px 0;
+  }
+
+  ::selection{background:var(--gold-dim); color:#fff;}
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px;}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{
+    border-bottom:1px solid var(--hairline);
+    padding:28px 0 18px 0;
+  }
+  .masthead-row{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:14px;}
+  .brand-glyph{
+    font-family:'Noto Sans Telugu', sans-serif;
+    font-weight:800; font-size:34px; color:var(--gold);
+    line-height:1;
+    border:1px solid var(--gold-dim);
+    border-radius:6px;
+    width:52px; height:52px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg, rgba(201,152,47,0.10), transparent);
+  }
+  .brand-text h1{
+    font-family:'Fraunces', serif;
+    font-weight:700; font-size:30px; letter-spacing:0.01em;
+    margin:0; color:var(--ink);
+  }
+  .brand-text .sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-faint); margin-top:4px;
+  }
+  .status{
+    text-align:right;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .live-dot{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11px; letter-spacing:0.12em; color:var(--alert);
+    text-transform:uppercase; font-weight:600;
+  }
+  .live-dot::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--alert);
+    box-shadow:0 0 0 0 rgba(193,68,42,0.6);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(193,68,42,0.55);}
+    70%{box-shadow:0 0 0 7px rgba(193,68,42,0);}
+    100%{box-shadow:0 0 0 0 rgba(193,68,42,0);}
+  }
+  .status .date{font-size:11px; color:var(--ink-faint); margin-top:5px;}
+
+  /* ---------- SOURCE STRIP ---------- */
+  .sources{
+    display:flex; flex-wrap:wrap; gap:8px;
+    padding:18px 0 0 0;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:0.03em;
+    padding:7px 12px 7px 10px;
+    border-radius:20px;
+    border:1px solid var(--hairline);
+    background:var(--bg-raised);
+    color:var(--ink-dim);
+    display:flex; align-items:center; gap:7px;
+    cursor:pointer;
+    user-select:none;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .chip .dot{width:7px; height:7px; border-radius:50%; flex:none;}
+  .chip.on{color:var(--ink); border-color:var(--dotcolor); background:rgba(255,255,255,0.03);}
+  .chip.off{opacity:0.45;}
+  .chip:hover{opacity:1;}
+
+  /* ---------- GENERATE BAR ---------- */
+  .action-row{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:22px 0;
+    border-bottom:1px solid var(--hairline);
+  }
+  .gen-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600; font-size:12.5px; letter-spacing:0.09em; text-transform:uppercase;
+    background:var(--gold);
+    color:#1a1512;
+    border:none;
+    padding:13px 22px;
+    border-radius:3px;
+    cursor:pointer;
+    display:flex; align-items:center; gap:9px;
+    transition:transform .12s, box-shadow .12s, background .12s;
+    box-shadow:0 1px 0 rgba(0,0,0,0.2);
+  }
+  .gen-btn:hover{background:#dba93c; transform:translateY(-1px);}
+  .gen-btn:active{transform:translateY(0);}
+  .gen-btn:disabled{background:var(--hairline); color:var(--ink-faint); cursor:not-allowed; transform:none;}
+  .gen-btn .arrow{transition:transform .15s;}
+  .gen-btn:hover:not(:disabled) .arrow{transform:translateX(3px);}
+
+  .tagline{
+    font-size:12.5px; color:var(--ink-faint); font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  .tagline b{color:var(--ink-dim); font-weight:500;}
+
+  /* ---------- TICKER ---------- */
+  .ticker-outer{
+    border-bottom:1px solid var(--hairline);
+    background:var(--bg-raised);
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+    height:0;
+    transition:height .25s ease;
+  }
+  .ticker-outer.show{height:36px;}
+  .ticker-inner{
+    display:inline-block;
+    padding-left:100%;
+    animation:ticker 22s linear infinite;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--gold);
+    line-height:36px;
+    letter-spacing:0.03em;
+  }
+  @keyframes ticker{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+  }
+
+  /* ---------- STATES ---------- */
+  .state-panel{
+    padding:60px 10px;
+    text-align:center;
+    color:var(--ink-faint);
+  }
+  .state-panel .glyph{
+    font-family:'Fraunces', serif;
+    font-size:15px; color:var(--ink-dim);
+    margin-bottom:10px;
+  }
+  .state-panel p{font-size:13px; line-height:1.6; max-width:420px; margin:0 auto;}
+  .loading-lines{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--gold-dim);
+    margin-top:16px;
+    min-height:18px;
+  }
+  .spinner{
+    width:26px; height:26px; margin:0 auto 18px auto;
+    border:2px solid var(--hairline);
+    border-top-color:var(--gold);
+    border-radius:50%;
+    animation:spin 0.8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ---------- SECTIONS ---------- */
+  .section{padding-top:34px;}
+  .section-head{
+    display:flex; align-items:baseline; gap:10px;
+    margin-bottom:14px;
+  }
+  .section-head .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+  }
+  .section-head .rule{flex:1; height:1px; background:var(--hairline);}
+  .section-head .count{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-faint);
+  }
+
+  .pol .label{color:var(--pol);}
+  .gov .label{color:var(--gov);}
+  .brk .label{color:var(--alert);}
+
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--hairline);
+    border-left:3px solid var(--barcolor, var(--hairline));
+    border-radius:4px;
+    padding:16px 18px;
+    margin-bottom:10px;
+  }
+  .card-top{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin-bottom:8px; flex-wrap:wrap;
+  }
+  .src-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    padding:2px 8px; border-radius:3px;
+    color:#1a1512;
+    background:var(--tagcolor, var(--gold));
+  }
+  .card-time{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-faint);
+  }
+  .card h3{
+    font-family:'Fraunces', serif; font-weight:600; font-size:17px; line-height:1.35;
+    margin:0 0 6px 0; color:var(--ink);
+  }
+  .card p{
+    font-size:13px; line-height:1.6; color:var(--ink-dim); margin:0;
+  }
+
+  footer{
+    text-align:center;
+    padding-top:40px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--ink-faint);
+    letter-spacing:0.04em;
+  }
+  footer .dividerdot{margin:0 8px; color:var(--gold-dim);}
+
+  @media (max-width:560px){
+    .brand-text h1{font-size:24px;}
+    .status{text-align:left; width:100%;}
+    .masthead-row{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="masthead-row">
+      <div class="brand">
+        <div class="brand-glyph">తె</div>
+        <div class="brand-text">
+          <h1>Telangana Wire</h1>
+          <div class="sub">Press desk · Intelligence digest</div>
+        </div>
+      </div>
+      <div class="status">
+        <div class="live-dot">Monitoring</div>
+        <div class="date" id="dateline"></div>
+      </div>
+    </div>
+
+    <div class="sources" id="sourceChips"></div>
+  </div>
+
+  <div class="action-row">
+    <button class="gen-btn" id="genBtn">
+      <span id="genBtnLabel">Generate Intelligence Report</span>
+      <span class="arrow">→</span>
+    </button>
+    <div class="tagline">Today-only feed <b>·</b> Political narratives <b>·</b> Governance signals <b>·</b> Breaking alerts</div>
+  </div>
+
+  <div class="ticker-outer" id="tickerOuter">
+    <div class="ticker-inner" id="tickerInner"></div>
+  </div>
+
+  <div id="content">
+    <div class="state-panel" id="idlePanel">
+      <div class="glyph">— desk is idle —</div>
+      <p>Select the wire lines above, then generate today's report. The desk pulls Telangana-only political, governance and breaking items from the five press lines and files them below.</p>
+    </div>
+  </div>
+
+  <footer>
+    Built for Telangana <span class="dividerdot">•</span> Sakshi · Eenadu · TV9 Telugu · Nava Telangana · Andhra Jyothy <span class="dividerdot">•</span> Not affiliated with any listed publication
+  </footer>
+</div>
+
+<script>
+const SOURCES = [
+  { key:"Sakshi",          color:"var(--c-sakshi)" },
+  { key:"Eenadu",          color:"var(--c-eenadu)" },
+  { key:"TV9 Telugu",      color:"var(--c-tv9)" },
+  { key:"Nava Telangana",  color:"var(--c-nava)" },
+  { key:"Andhra Jyothy",   color:"var(--c-jyothy)" },
+];
+
+const selected = new Set(SOURCES.map(s => s.key));
+
+function renderChips(){
+  const el = document.getElementById('sourceChips');
+  el.innerHTML = '';
+  SOURCES.forEach(s => {
+    const chip = document.createElement('div');
+    chip.className = 'chip on';
+    chip.style.setProperty('--dotcolor', s.color);
+    chip.innerHTML = `<span class="dot" style="background:${s.color}"></span>${s.key}`;
+    chip.addEventListener('click', () => {
+      if (selected.has(s.key)) {
+        if (selected.size === 1) return; // keep at least one
+        selected.delete(s.key);
+        chip.className = 'chip off';
+      } else {
+        selected.add(s.key);
+        chip.className = 'chip on';
+      }
+    });
+    el.appendChild(chip);
+  });
+}
+renderChips();
+
+function setDateline(){
+  const d = new Date();
+  const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+  document.getElementById('dateline').textContent = d.toLocaleDateString('en-IN', opts) + ' · IST';
+}
+setDateline();
+
+const loadingMsgs = [
+  "Contacting wire lines…",
+  "Scanning today's editions…",
+  "Sorting political narratives…",
+  "Flagging governance signals…",
+  "Checking for breaking items…",
+  "Filing the report…"
+];
+
+function sourceColor(name){
+  const found = SOURCES.find(s => name && name.toLowerCase().includes(s.key.toLowerCase().split(' ')[0].toLowerCase()));
+  return found ? found.color : "var(--gold)";
+}
+
+async function generateReport(){
+  const btn = document.getElementById('genBtn');
+  const label = document.getElementById('genBtnLabel');
+  const content = document.getElementById('content');
+  const tickerOuter = document.getElementById('tickerOuter');
+  tickerOuter.classList.remove('show');
+
+  if (selected.size === 0) return;
+
+  btn.disabled = true;
+  label.textContent = 'Filing report…';
+
+  let msgIdx = 0;
+  content.innerHTML = `
+    <div class="state-panel">
+      <div class="spinner"></div>
+      <div class="glyph">Generating today's report</div>
+      <div class="loading-lines" id="loadingLine">${loadingMsgs[0]}</div>
+    </div>`;
+  const loadingLineEl = document.getElementById('loadingLine');
+  const loadInterval = setInterval(() => {
+    msgIdx = (msgIdx + 1) % loadingMsgs.length;
+    loadingLineEl.textContent = loadingMsgs[msgIdx];
+  }, 1400);
+
+  const sourceList = Array.from(selected);
+  const todayStr = new Date().toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+  try {
+    const response = await fetch("/api/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sources: sourceList, todayStr })
+    });
+
+    const data = await response.json();
+    if (data.error) throw new Error(data.detail || data.error);
+
+    clearInterval(loadInterval);
+    renderReport(data);
+  } catch (err) {
+    clearInterval(loadInterval);
+    console.error("Report generation failed:", err);
+    content.innerHTML = `
+      <div class="state-panel">
+        <div class="glyph">— filing failed —</div>
+        <p>The desk couldn't reach the wire lines just now. Try again in a moment.</p>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    label.textContent = 'Generate Intelligence Report';
+  }
+}
+
+function renderReport(data){
+  const content = document.getElementById('content');
+  const tickerOuter = document.getElementById('tickerOuter');
+  const tickerInner = document.getElementById('tickerInner');
+
+  const breaking = data.breaking || [];
+  if (breaking.length){
+    tickerInner.textContent = breaking.map(b => `⚠ ${b.headline} (${b.source})`).join('     ///     ');
+    tickerOuter.classList.add('show');
+  } else {
+    tickerOuter.classList.remove('show');
+  }
+
+  function section(key, title, cls, barVar){
+    const items = data[key] || [];
+    if (!items.length) return '';
+    const cards = items.map(it => `
+      <div class="card" style="--barcolor:${sourceColor(it.source)}">
+        <div class="card-top">
+          <span class="src-tag" style="--tagcolor:${sourceColor(it.source)}">${escapeHtml(it.source || 'Unknown')}</span>
+          <span class="card-time">${escapeHtml(it.time || '')}</span>
+        </div>
+        <h3>${escapeHtml(it.headline || '')}</h3>
+        <p>${escapeHtml(it.summary || '')}</p>
+      </div>`).join('');
+    return `
+      <div class="section ${cls}">
+        <div class="section-head">
+          <span class="label">${title}</span>
+          <span class="rule"></span>
+          <span class="count">${items.length}</span>
+        </div>
+        ${cards}
+      </div>`;
+  }
+
+  content.innerHTML =
+    section('political', 'Political Narratives', 'pol') +
+    section('governance', 'Governance Signals', 'gov') +
+    section('breaking', 'Breaking Alerts', 'brk') +
+    `<div style="text-align:center; padding-top:30px;">
+       <span style="font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-faint);">
+         Filed ${escapeHtml(data.generated_at || '')}
+       </span>
+     </div>`;
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+document.getElementById('genBtn').addEventListener('click', generateReport);
+</script>
+</body>
+</html>
