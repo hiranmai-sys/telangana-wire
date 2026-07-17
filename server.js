@@ -43,7 +43,7 @@ Rules:
     return res.status(500).json({ error: "missing_api_key", detail: "GEMINI_API_KEY is not set on the server." });
   }
 
-  const MODEL = "gemini-2.5-flash";
+  const MODEL = "gemini-3.5-flash";
 
   try {
     const upstream = await fetch(
